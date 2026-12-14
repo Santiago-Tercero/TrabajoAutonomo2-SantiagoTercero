@@ -1,0 +1,64 @@
+import random
+
+NOMBRES = {1: "Piedra", 2: "Papel", 3: "Tijera"}
+
+
+def mostrar_menu():
+    """Muestra el título, las reglas y las opciones disponibles."""
+    print("=== BIENVENIDO A PIEDRA, PAPEL O TIJERA ===")
+    print("Reglas: Piedra gana a Tijera, Tijera gana a Papel, Papel gana a Piedra.")
+    print("Opciones: 1. Piedra | 2. Papel | 3. Tijera")
+
+
+def obtener_opcion_jugador():
+    """Solicita y valida la opción del jugador hasta que ingrese 1, 2 o 3."""
+    while True:
+        entrada = input("\nIngresa tu opcion (1, 2 o 3): ").strip()
+
+        if not entrada.isdigit():
+            print("Error: Debe ingresar un numero.")
+            continue
+
+        opcion = int(entrada)
+        if opcion not in NOMBRES:
+            print("Error: Opcion no valida.")
+            continue
+
+        return opcion
+
+
+def determinar_ganador(jugador, maquina):
+    """Evalúa las elecciones y devuelve el resultado de la ronda."""
+    if jugador == maquina:
+        return "Empate"
+    if (
+        (jugador == 1 and maquina == 3)
+        or (jugador == 2 and maquina == 1)
+        or (jugador == 3 and maquina == 2)
+    ):
+        return "Gana jugador"
+    return "Gana maquina"
+
+
+def jugar():
+    """Ejecuta el ciclo principal del juego."""
+    mostrar_menu()
+
+    while True:
+        opcion_jugador = obtener_opcion_jugador()
+        opcion_maquina = random.randint(1, 3)
+
+        resultado = determinar_ganador(opcion_jugador, opcion_maquina)
+
+        print(f"\nTu elegiste: {NOMBRES[opcion_jugador]}")
+        print(f"La maquina eligio: {NOMBRES[opcion_maquina]}")
+        print(f"Resultado: {resultado}")
+
+        jugar_de_nuevo = input("\nDesea jugar nuevamente? (s/n): ").strip().lower()
+        if jugar_de_nuevo != "s":
+            print("Gracias por jugar! Hasta pronto.")
+            break
+
+
+if __name__ == "__main__":
+    jugar()
